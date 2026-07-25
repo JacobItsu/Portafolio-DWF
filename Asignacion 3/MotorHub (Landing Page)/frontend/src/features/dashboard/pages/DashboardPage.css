@@ -1,0 +1,138 @@
+.dashboard-page {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.page-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #1a365d;
+  margin: 0 0 4px;
+}
+
+.page-subtitle {
+  color: #a0aec0;
+  font-size: 0.9rem;
+  margin: 0 0 28px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.students-icon { background: #ebf8ff; color: #2b6cb0; }
+.grades-icon { background: #f0fff4; color: #38a169; }
+.activities-icon { background: #fefcbf; color: #d69e2e; }
+.improvements-icon { background: #fff5f5; color: #c53030; }
+
+.stat-info h3 {
+  font-size: 1.5rem;
+  color: #1a365d;
+  margin: 0;
+  font-weight: 700;
+}
+
+.stat-info p {
+  color: #a0aec0;
+  font-size: 0.82rem;
+  margin: 2px 0 0;
+}
+
+.dashboard-section {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e2e8f0;
+}
+
+.dashboard-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  color: #1a365d;
+  margin: 0 0 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.empty-message {
+  color: #a0aec0;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.9rem;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f7fafc;
+}
+
+.grade-badge {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #fff;
+  min-width: 40px;
+  text-align: center;
+}
+
+.grade-badge.approved { background: #38a169; }
+.grade-badge.failed { background: #c53030; }
+
+.grade-subject {
+  flex: 1;
+  font-size: 0.88rem;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+.grade-period {
+  color: #a0aec0;
+  font-size: 0.8rem;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

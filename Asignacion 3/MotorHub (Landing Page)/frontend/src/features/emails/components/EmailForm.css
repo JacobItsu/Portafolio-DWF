@@ -1,0 +1,84 @@
+.email-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.email-preview {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 18px;
+  border: 1px solid #e2e8f0;
+}
+
+.email-preview h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  color: #1a365d;
+  margin: 0 0 8px;
+}
+
+.preview-info {
+  font-size: 0.85rem;
+  color: #4a5568;
+  margin: 0 0 12px;
+}
+
+.no-selection {
+  color: #a0aec0;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 12px;
+  margin: 0;
+}
+
+.preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.preview-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+}
+
+.preview-name {
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: #2d3748;
+}
+
+.preview-email {
+  font-size: 0.8rem;
+  color: #a0aec0;
+}
+
+.btn-send {
+  padding: 14px;
+  background: #2b6cb0;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-send:hover:not(:disabled) {
+  background: #1a365d;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 54, 93, 0.3);
+}
+
+.btn-send:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

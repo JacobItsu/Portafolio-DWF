@@ -1,0 +1,53 @@
+.activity-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.activity-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: 'Inter', sans-serif;
+  color: #2d3748;
+  background: #fff;
+  transition: all 0.3s;
+  box-sizing: border-box;
+  resize: vertical;
+}
+
+.activity-form textarea:focus {
+  outline: none;
+  border-color: #2b6cb0;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+}
+
+.activity-form select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid #cbd5e0;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-family: 'Inter', sans-serif;
+  color: #2d3748;
+  background: #fff;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.activity-form select:focus {
+  outline: none;
+  border-color: #2b6cb0;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.activity-form .btn-primary {
+  margin-top: 4px;
+}

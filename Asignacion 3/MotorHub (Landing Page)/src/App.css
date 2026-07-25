@@ -1,0 +1,30 @@
+.app {
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+}
+
+.app__main {
+  position: relative;
+}
+
+/* Smooth scroll padding for fixed navbar */
+.app__main > section:first-child {
+  scroll-margin-top: 80px;
+}
+
+/* Section dividers */
+.app__main > section + section {
+  position: relative;
+}
+
+.app__main > section + section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 2px;
+  background: var(--gradient-accent);
+  opacity: 0.5;
+}

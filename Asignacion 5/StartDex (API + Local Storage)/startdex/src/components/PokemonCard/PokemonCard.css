@@ -1,0 +1,388 @@
+.pokemon-card {
+  position: relative;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  overflow: hidden;
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-md);
+}
+
+.pokemon-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--type-gradient);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.pokemon-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  border-color: var(--type-color);
+}
+
+.pokemon-card.selected {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(220, 10, 45, 0.25), 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.pokemon-card.compact {
+  padding: 12px;
+}
+
+.pokemon-card.compact .pokemon-image-container {
+  width: 80px;
+  height: 80px;
+}
+
+.pokemon-card.compact .pokemon-sprite {
+  max-width: 70px;
+  max-height: 70px;
+}
+
+.pokemon-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.pokemon-number {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  opacity: 0.8;
+}
+
+.favorite-button {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+}
+
+.favorite-button:hover {
+  transform: scale(1.2);
+}
+
+.favorite-button.active {
+  color: #ffd700;
+  text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.pokemon-image-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pokemon-sprite {
+  max-width: 100%;
+  max-height: 100%;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+}
+
+.pokemon-sprite.loaded {
+  opacity: 1;
+}
+
+.pokemon-card.hovered .pokemon-sprite {
+  transform: scale(1.1);
+}
+
+.sprite-placeholder {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 0.3; }
+}
+
+.pokemon-info {
+  position: relative;
+  z-index: 1;
+}
+
+.pokemon-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  text-align: center;
+}
+
+.pokemon-types {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.type-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: white;
+  text-transform: capitalize;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.pokemon-stats-preview {
+  margin-top: 8px;
+}
+
+.stat-bar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.stat-bar-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+}
+
+.stat-bar-label {
+  width: 28px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-align: right;
+}
+
+.stat-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-secondary);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease;
+}
+
+.stat-bar-value {
+  width: 24px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.total-stats {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.type-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.pokemon-card.hovered .type-effect {
+  opacity: 1;
+}
+
+.flame-effect {
+  background: radial-gradient(circle at center, rgba(240, 128, 48, 0.3) 0%, transparent 70%);
+  animation: flicker 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+  0% { opacity: 0.3; }
+  100% { opacity: 0.6; }
+}
+
+.wave-effect {
+  background: radial-gradient(circle at center, rgba(104, 144, 240, 0.3) 0%, transparent 70%);
+  animation: wave 1.5s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.leaf-effect {
+  background: radial-gradient(circle at center, rgba(120, 200, 80, 0.3) 0%, transparent 70%);
+  animation: sway 2s ease-in-out infinite;
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+.spark-effect {
+  background: radial-gradient(circle at center, rgba(248, 208, 48, 0.4) 0%, transparent 70%);
+  animation: sparkle 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes sparkle {
+  0% { opacity: 0.2; }
+  100% { opacity: 0.5; }
+}
+
+.frost-effect {
+  background: radial-gradient(circle at center, rgba(152, 216, 216, 0.3) 0%, transparent 70%);
+  animation: frost 2s ease-in-out infinite;
+}
+
+@keyframes frost {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.2); }
+}
+
+.glow-effect {
+  background: radial-gradient(circle at center, rgba(112, 56, 248, 0.3) 0%, transparent 70%);
+  animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  0% { box-shadow: inset 0 0 20px rgba(112, 56, 248, 0.2); }
+  100% { box-shadow: inset 0 0 30px rgba(112, 56, 248, 0.4); }
+}
+
+.sparkle-effect {
+  background: radial-gradient(circle at center, rgba(238, 153, 172, 0.3) 0%, transparent 70%);
+  animation: twinkle 1s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+  100% { opacity: 0.2; }
+}
+
+.impact-effect {
+  background: radial-gradient(circle at center, rgba(192, 48, 40, 0.3) 0%, transparent 70%);
+  animation: impact 0.2s ease-out;
+}
+
+@keyframes impact {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.pulse-effect {
+  background: radial-gradient(circle at center, rgba(248, 88, 136, 0.3) 0%, transparent 70%);
+  animation: psychic-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes psychic-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
+.ethereal-effect {
+  background: radial-gradient(circle at center, rgba(112, 88, 152, 0.3) 0%, transparent 70%);
+  animation: ethereal 2s ease-in-out infinite;
+}
+
+@keyframes ethereal {
+  0%, 100% { opacity: 0.2; filter: blur(0px); }
+  50% { opacity: 0.4; filter: blur(1px); }
+}
+
+.shadow-effect {
+  background: radial-gradient(circle at center, rgba(112, 88, 72, 0.3) 0%, transparent 70%);
+  animation: shadow-pulse 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes shadow-pulse {
+  0% { box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.2); }
+  100% { box-shadow: inset 0 0 25px rgba(0, 0, 0, 0.4); }
+}
+
+.metal-effect {
+  background: radial-gradient(circle at center, rgba(184, 184, 208, 0.3) 0%, transparent 70%);
+  animation: metal-shine 2s ease-in-out infinite;
+}
+
+@keyframes metal-shine {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.3); }
+}
+
+.bubble-effect {
+  background: radial-gradient(circle at center, rgba(160, 64, 160, 0.3) 0%, transparent 70%);
+  animation: bubble-rise 1.5s ease-in-out infinite;
+}
+
+@keyframes bubble-rise {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+.earth-effect {
+  background: radial-gradient(circle at center, rgba(224, 192, 104, 0.3) 0%, transparent 70%);
+}
+
+.float-effect {
+  background: radial-gradient(circle at center, rgba(168, 144, 240, 0.3) 0%, transparent 70%);
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.wiggle-effect {
+  background: radial-gradient(circle at center, rgba(168, 184, 32, 0.3) 0%, transparent 70%);
+  animation: wiggle 0.5s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(2deg); }
+  75% { transform: rotate(-2deg); }
+}
+
+.crack-effect {
+  background: radial-gradient(circle at center, rgba(184, 160, 56, 0.3) 0%, transparent 70%);
+}
+
+.neutral-effect {
+  background: radial-gradient(circle at center, rgba(168, 168, 120, 0.2) 0%, transparent 70%);
+}

@@ -1,0 +1,13 @@
+.student-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.student-form .form-group {
+  margin-bottom: 0;
+}
+
+.student-form .btn-primary {
+  margin-top: 8px;
+}

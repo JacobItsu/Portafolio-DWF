@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Promedio Ponderado</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-layout">
+        <div class="calculator-card">
+            <div class="card-header">
+                <div class="header-top">
+                    <div class="icon-circle">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 20V10"></path>
+                            <path d="M18 20V4"></path>
+                            <path d="M6 20v-4"></path>
+                        </svg>
+                    </div>
+                    <button type="button" id="theme-toggle" class="icon-btn" title="Cambiar tema">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                        </svg>
+                    </button>
+                </div>
+                <h1>Promedio Ponderado</h1>
+                <p class="subtitle">Calcula tu promedio con diferentes escalas de calificación</p>
+            </div>
+
+            <div class="scale-selector">
+                <div id="scale-tabs" class="scale-tabs">
+                    <button type="button" class="scale-tab active" data-scale="0-5">0 - 5</button>
+                    <button type="button" class="scale-tab" data-scale="0-10">0 - 10</button>
+                    <button type="button" class="scale-tab" data-scale="0-100">0 - 100</button>
+                </div>
+            </div>
+
+            <form id="calc-form" autocomplete="off">
+                <div class="labels-row">
+                    <span class="col-label col-label-subject">Materia</span>
+                    <span class="col-label">Nota</span>
+                    <span class="col-label">Peso (%)</span>
+                    <span class="col-label col-label-spacer"></span>
+                </div>
+
+                <div id="grades-container">
+                    <div class="grade-row">
+                        <input type="text" class="subject-input" placeholder="Materia (opcional)" maxlength="40">
+                        <input type="number" step="0.01" min="0" max="5" class="grade-input" placeholder="0.00" required>
+                        <input type="number" step="0.01" min="0" max="100" class="weight-input" placeholder="20" required>
+                        <button type="button" class="remove-btn" title="Eliminar fila">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                    </div>
+                    <div class="grade-row">
+                        <input type="text" class="subject-input" placeholder="Materia (opcional)" maxlength="40">
+                        <input type="number" step="0.01" min="0" max="5" class="grade-input" placeholder="0.00" required>
+                        <input type="number" step="0.01" min="0" max="100" class="weight-input" placeholder="30" required>
+                        <button type="button" class="remove-btn" title="Eliminar fila">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="error-msg" class="error-msg">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+                    <span id="error-text">El peso total no puede ser 0.</span>
+                </div>
+
+                <div class="weight-indicator" id="weight-indicator">
+                    <div class="weight-header">
+                        <span class="weight-label">Peso total</span>
+                        <span class="weight-text" id="weight-text">0% de 100%</span>
+                    </div>
+                    <div class="weight-bar">
+                        <div class="weight-fill" id="weight-fill"></div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="clear-btn" class="btn btn-ghost">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                        Limpiar
+                    </button>
+                    <button type="button" id="add-btn" class="btn btn-secondary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                        Añadir
+                    </button>
+                    <button type="submit" id="calculate-btn" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        Calcular
+                    </button>
+                </div>
+            </form>
+
+            <div id="result" class="result-box">
+                <div class="result-top">
+                    <span class="result-label">Tu promedio ponderado</span>
+                    <div class="result-actions">
+                        <button type="button" id="copy-btn" class="result-action-btn" title="Copiar resultado" style="display:none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </button>
+                        <button type="button" id="export-btn" class="result-action-btn" title="Exportar resultado" style="display:none">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="result-center">
+                    <span class="result-value"><strong id="average-value">0.00</strong></span>
+                    <div class="result-grade">
+                        <span class="letter-badge" id="letter-grade">A</span>
+                        <span class="letter-label" id="letter-label">Sobresaliente</span>
+                    </div>
+                </div>
+                <div class="result-bar-container">
+                    <div class="result-bar" id="result-bar"></div>
+                </div>
+            </div>
+
+            <div id="min-grade-section" class="min-grade-section">
+                <div class="section-divider">
+                    <span>¿Cuánto necesitas?</span>
+                </div>
+                <div class="min-grade-row">
+                    <div class="min-grade-input-group">
+                        <label class="min-grade-label">Nota objetivo</label>
+                        <input type="number" step="0.01" min="0" max="5" id="target-grade" class="min-grade-input" placeholder="5">
+                    </div>
+                    <button type="button" id="calc-min-btn" class="btn btn-accent">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                        Calcular
+                    </button>
+                </div>
+                <div id="min-grade-result" class="min-grade-result" style="display:none">
+                    <div class="min-grade-value" id="min-grade-value">0.00</div>
+                    <div class="min-grade-info" id="min-grade-info"></div>
+                </div>
+            </div>
+        </div>
+
+        <aside id="history-panel" class="history-panel">
+            <div class="history-header">
+                <h2>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    Historial
+                </h2>
+                <div class="history-header-actions">
+                    <button type="button" id="clear-history-btn" class="icon-btn-sm" title="Limpiar historial" style="display:none">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                    </button>
+                    <button type="button" id="history-toggle" class="icon-btn-sm" title="Expandir historial">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="history-list" class="history-list">
+                <p class="history-empty">No hay cálculos guardados</p>
+            </div>
+        </aside>
+    </div>
+
+    <div class="keyboard-hint">
+        <kbd>Ctrl</kbd> + <kbd>Enter</kbd> para calcular
+    </div>
+
+    <script src="modules/utils.js"></script>
+    <script src="modules/storage.js"></script>
+    <script src="modules/validation.js"></script>
+    <script src="modules/calculator.js"></script>
+    <script src="modules/grades.js"></script>
+    <script src="modules/ui.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+.grade-cell {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.status-pill.approved {
+  background: #f0fff4;
+  color: #38a169;
+}
+
+.status-pill.failed {
+  background: #fff5f5;
+  color: #c53030;
+}

@@ -1,0 +1,69 @@
+.send-report-page {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.report-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .report-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.results-card {
+  margin-top: 0;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.result-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+.result-item.success {
+  background: #f0fff4;
+  border: 1px solid #9ae6b4;
+}
+
+.result-item.error {
+  background: #fff5f5;
+  border: 1px solid #feb2b2;
+}
+
+.result-status {
+  font-size: 1rem;
+}
+
+.result-item.success .result-status { color: #38a169; }
+.result-item.error .result-status { color: #c53030; }
+
+.result-email {
+  flex: 1;
+  font-weight: 500;
+  color: #2d3748;
+}
+
+.result-msg {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  text-transform: capitalize;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

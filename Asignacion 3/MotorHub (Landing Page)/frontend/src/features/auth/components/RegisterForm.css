@@ -1,0 +1,17 @@
+.register-form {
+  width: 100%;
+  max-width: 420px;
+}
+
+.register-form h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: #1a365d;
+  margin: 0 0 4px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
